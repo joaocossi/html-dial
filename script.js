@@ -1,45 +1,97 @@
-// ====== SCRIPT PRINCIPAL ======
-// Tudo aqui roda só depois que o HTML for completamente carregado
+// script.js - versão final com todas as interações integradas
+
 document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- Elementos principais ---------- */
   const body = document.body;
-  const botao = document.getElementById('toggle-theme');
+  const btnTheme = document.getElementById('toggle-theme');
+  const typeEl = document.querySelector('.typewriter-text');
 
-  // ====== 1️⃣ Verifica se há um tema salvo no navegador ======
+  /* ---------- TEMA: restaura preferencia ---------- */
   const temaSalvo = localStorage.getItem('tema');
-
   if (temaSalvo === 'claro') {
     body.classList.add('modo-claro');
-    botao.textContent = '🌙 Modo Escuro';
+    btnTheme.textContent = '☀️ Modo Claro';
+    btnTheme.setAttribute('aria-pressed', 'true');
   } else {
-    botao.textContent = '☀️ Modo Claro';
+    btnTheme.textContent = '☾';
+    btnTheme.setAttribute('aria-pressed', 'false');
   }
 
-  // ====== 2️⃣ Alterna o tema ao clicar no botão ======
-  botao.addEventListener('click', () => {
-    // Ativa o efeito de fade suave
+  /* ---------- Alternância de tema com pequeno fade ---------- */
+  btnTheme.addEventListener('click', () => {
+    // animação sutil: reduzir opacidade antes e restaurar
     body.classList.add('fade');
-
-    // Aguarda o início do fade antes de mudar o tema
     setTimeout(() => {
-      const modoClaroAtivo = body.classList.toggle('modo-claro');
-
-      if (modoClaroAtivo) {
-        botao.textContent = '🌙 Modo Escuro';
+      const ativado = body.classList.toggle('modo-claro');
+      if (ativado) {
+        btnTheme.textContent = '☀️ Modo Claro';
+        btnTheme.setAttribute('aria-pressed', 'true');
         localStorage.setItem('tema', 'claro');
       } else {
-        botao.textContent = '☀️ Modo Claro';
+        btnTheme.textContent = '☾';
+        btnTheme.setAttribute('aria-pressed', 'false');
         localStorage.setItem('tema', 'escuro');
       }
-
-      // Remove a classe fade após a transição (retorna opacidade normal)
-      setTimeout(() => body.classList.remove('fade'), 200);
-    }, 100);
+      setTimeout(() => body.classList.remove('fade'), 220);
+    }, 90);
   });
 
-  // ====== 3️⃣ Mensagem no console (debug elegante) ======
-  console.log(
-    '✅ Site carregado com sucesso! Tema atual:',
-    temaSalvo || 'escuro'
+  /* ---------- SCROLL REVEAL com IntersectionObserver ---------- */
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // se quiser que revele apenas uma vez, desconecta:
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
   );
-  console.log('👋 Olá, João! Seu JavaScript está rodando perfeitamente 🚀');
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  /* ---------- TYPEWRITER (efeito de digitação genérico) ---------- */
+  // texto a ser digitado (pega o conteúdo inicial)
+  const fullText = typeEl.textContent.trim();
+  typeEl.textContent = ''; // limpa para o efeito
+  let idx = 0;
+  function typeTick() {
+    if (idx <= fullText.length) {
+      typeEl.textContent = fullText.slice(0, idx);
+      idx++;
+      setTimeout(typeTick, 90); // velocidade do tipo
+    } else {
+      // opcional: manter cursor por um tempo e depois parar
+    }
+  }
+  // inicia com um leve atraso
+  setTimeout(typeTick, 400);
+
+  /* ---------- FORM: validação simples antes de enviar ---------- */
+  const form = document.querySelector('.contact-form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      // validação simples: campos não vazios (HTML já faz, mas reforça)
+      const nome = form.querySelector('input[name="nome"]').value.trim();
+      const email = form.querySelector('input[name="email"]').value.trim();
+      const msg = form.querySelector('textarea[name="mensagem"]').value.trim();
+      if (!nome || !email || !msg) {
+        e.preventDefault();
+        alert('Por favor, preencha todos os campos antes de enviar.');
+        return;
+      }
+      // se quiser, adicionar feedback visual (substituir botão por "Enviando...")
+      btn = form.querySelector('.btn');
+      if (btn) {
+        btn.textContent = 'Enviando…';
+        btn.disabled = true;
+      }
+      // deixe o envio seguir (usando FormSubmit) — se quiser testar sem enviar, use e.preventDefault()
+    });
+  }
+
+  /* ---------- Mensagens de debug/boas-vindas no console ---------- */
+  console.log('✅ Projeto carregado. Tema:', temaSalvo || 'escuro');
 });

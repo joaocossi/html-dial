@@ -1,49 +1,113 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Página pessoal de João Cossi — futuro desenvolvedor web, explorando HTML, CSS e JavaScript.">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página pessoal de João Cossi — futuro desenvolvedor web, com exemplo de interações e componentes modernos." />
+  <link rel="stylesheet" href="style.css" />
   <title>João Cossi — Desenvolvedor Web</title>
 </head>
 <body>
   <header>
-    <h1>João Cossi</h1>
-    <nav>
-      <a href="#sobre">Sobre mim</a>
-      <a href="#aprendizado">Aprendizado</a>
-      <a href="#contato">Contato</a>
-    </nav>
+    <div class="header-inner">
+      <div class="brand">
+        <h1 id="title-name"><span class="typewriter-text">João Cossi</span></h1>
+        <p class="subtitle">Futuro Desenvolvedor Web</p>
+      </div>
 
-      <!-- Botão de alternância de tema -->
-  <button id="toggle-theme">🌙 Modo Escuro</button>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <!-- Toggle switch (acessível) -->
+      <div class="controls">
+        <button id="toggle-theme" aria-pressed="false" title="Alternar tema">
+          <span class="icon">☾</span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section id="sobre">
-      <h2>Sobre mim</h2>
-      <p>Olá! Sou João Cossi, futuro desenvolvedor web. Este é meu primeiro projeto em HTML, criado com o objetivo de aprender e compartilhar minha jornada na programação.</p>
-      <img src="https://picsum.photos/250" alt="Imagem ilustrativa representando João Cossi">
+    <!-- SOBRE (card interativo) -->
+    <section id="sobre" class="reveal">
+      <div class="card about-card">
+        <div class="card-media">
+          <img src="https://picsum.photos/500/300?grayscale" alt="Imagem ilustrativa" />
+        </div>
+        <div class="card-body">
+          <h2>Sobre mim</h2>
+          <p>Olá! Eu sou <strong>João Cossi</strong>, aprendendo desenvolvimento web. Estou estudando HTML, CSS e JavaScript e construindo projetos para meu portfólio.</p>
+          <ul class="skills">
+            <li>HTML &amp; Semântica</li>
+            <li>CSS moderno (Flexbox / Grid)</li>
+            <li>JavaScript (DOM, ES6+)</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="aprendizado">
-      <h2>O que quero aprender</h2>
-      <ul>
-        <li>HTML e CSS avançado</li>
-        <li>JavaScript moderno (ES6+)</li>
-        <li>Desenvolvimento Full Stack</li>
-      </ul>
+    <!-- PROJETOS (cards em grid) -->
+    <section id="projetos" class="reveal">
+      <h2>Projetos</h2>
+      <div class="projects-grid">
+        <!-- Exemplo de cartão de projeto -->
+        <article class="project-card">
+          <img src="https://picsum.photos/seed/p1/600/360" alt="Projeto 1" />
+          <div class="project-body">
+            <h3>Landing Page</h3>
+            <p>Landing simples com responsive layout e animações CSS.</p>
+            <div class="project-actions">
+              <a href="#" target="_blank" rel="noopener">Ver demo</a>
+              <a href="https://github.com/joaocossi" target="_blank" rel="noopener">Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="https://picsum.photos/seed/p2/600/360" alt="Projeto 2" />
+          <div class="project-body">
+            <h3>To-Do App</h3>
+            <p>Aplicativo de tarefas com localStorage e filtros.</p>
+            <div class="project-actions">
+              <a href="#" target="_blank" rel="noopener">Ver demo</a>
+              <a href="https://github.com/joaocossi" target="_blank" rel="noopener">Código</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- você pode duplicar os artigos para adicionar mais -->
+      </div>
     </section>
 
-    <section id="contato">
-      <h2>Entre em contato</h2>
-      <p>Você pode ver mais sobre meus projetos no <a href="https://github.com/joaocossi" target="_blank">meu GitHub</a>.</p>
+    <!-- CONTATO (formulário) -->
+    <section id="contato" class="reveal">
+      <h2>Contato</h2>
+      <form class="contact-form" action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST">
+        <!-- FormSubmit exige hidden inputs se quiser redirecionar etc (veja docs) -->
+        <input type="hidden" name="_captcha" value="false" />
+        <label>
+          Nome
+          <input type="text" name="nome" required placeholder="Seu nome" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="seu@exemplo.com" />
+        </label>
+        <label>
+          Mensagem
+          <textarea name="mensagem" rows="5" required placeholder="Escreva sua mensagem..."></textarea>
+        </label>
+        <button type="submit" class="btn">Enviar mensagem</button>
+      </form>
     </section>
   </main>
 
   <footer>
-    <p>Feito com 💻 por <a href="https://github.com/joaocossi" target="_blank">João Cossi</a></p>
+    <p>Feito com 💻 por <a href="https://github.com/joaocossi" target="_blank" rel="noopener">João Cossi</a></p>
+    <p class="small">Site demonstrativo • Aprendizado</p>
   </footer>
 
   <script src="script.js"></script>
