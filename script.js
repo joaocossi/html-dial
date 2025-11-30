@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnTheme = document.getElementById('toggle-theme');
   const typeEl = document.querySelector('.typewriter-text');
 
-  /* ---------- TEMA: restaura preferencia ---------- */
+  /* ---------- TEMA: restaurar preferência ---------- */
   const temaSalvo = localStorage.getItem('tema');
   if (temaSalvo === 'claro') {
     body.classList.add('modo-claro');
@@ -17,9 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     btnTheme.setAttribute('aria-pressed', 'false');
   }
 
-  /* ---------- Alternância de tema com pequeno fade ---------- */
+  /* ---------- Alternância de tema com fade ---------- */
   btnTheme.addEventListener('click', () => {
-    // animação sutil: reduzir opacidade antes e restaurar
     body.classList.add('fade');
     setTimeout(() => {
       const ativado = body.classList.toggle('modo-claro');
@@ -36,13 +35,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 90);
   });
 
-  /* ---------- SCROLL REVEAL com IntersectionObserver ---------- */
+  /* ---------- SCROLL REVEAL ---------- */
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          // se quiser que revele apenas uma vez, desconecta:
           observer.unobserve(entry.target);
         }
       });
@@ -50,48 +48,66 @@ document.addEventListener('DOMContentLoaded', () => {
     { threshold: 0.12 }
   );
 
+  // 🔥 A LINHA QUE FALTAVA AQUI:
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  /* ---------- TYPEWRITER (efeito de digitação genérico) ---------- */
-  // texto a ser digitado (pega o conteúdo inicial)
-  const fullText = typeEl.textContent.trim();
-  typeEl.textContent = ''; // limpa para o efeito
-  let idx = 0;
-  function typeTick() {
-    if (idx <= fullText.length) {
-      typeEl.textContent = fullText.slice(0, idx);
-      idx++;
-      setTimeout(typeTick, 90); // velocidade do tipo
-    } else {
-      // opcional: manter cursor por um tempo e depois parar
-    }
-  }
-  // inicia com um leve atraso
-  setTimeout(typeTick, 400);
+  /* ---------- TYPEWRITER ---------- */
+  if (typeEl) {
+    const fullText = typeEl.textContent.trim();
+    typeEl.textContent = '';
+    let idx = 0;
 
-  /* ---------- FORM: validação simples antes de enviar ---------- */
-  const form = document.querySelector('.contact-form');
+    function typeTick() {
+      if (idx <= fullText.length) {
+        typeEl.textContent = fullText.slice(0, idx);
+        idx++;
+        setTimeout(typeTick, 90);
+      }
+    }
+    setTimeout(typeTick, 400);
+  }
+
+  /* ---------- FORM + BACKEND ---------- */
+  const form = document.getElementById("feedbackForm");
+  const status = document.getElementById("status");
+
   if (form) {
-    form.addEventListener('submit', (e) => {
-      // validação simples: campos não vazios (HTML já faz, mas reforça)
-      const nome = form.querySelector('input[name="nome"]').value.trim();
-      const email = form.querySelector('input[name="email"]').value.trim();
-      const msg = form.querySelector('textarea[name="mensagem"]').value.trim();
-      if (!nome || !email || !msg) {
-        e.preventDefault();
-        alert('Por favor, preencha todos os campos antes de enviar.');
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mensagem = document.getElementById("mensagem").value.trim();
+
+      if (!nome || !email || !mensagem) {
+        status.textContent = "Preencha todos os campos.";
+        status.style.color = "red";
         return;
       }
-      // se quiser, adicionar feedback visual (substituir botão por "Enviando...")
-      btn = form.querySelector('.btn');
-      if (btn) {
-        btn.textContent = 'Enviando…';
-        btn.disabled = true;
+
+      status.textContent = "Enviando...";
+      status.style.color = "white";
+
+      try {
+        const response = await fetch("http://localhost:5209/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nome, email, mensagem })
+        });
+
+        if (!response.ok) throw new Error("Erro no servidor");
+
+        status.textContent = "Mensagem enviada com sucesso!";
+        status.style.color = "lightgreen";
+        form.reset();
+
+      } catch (err) {
+        console.error(err);
+        status.textContent = "Erro ao enviar. Tente novamente.";
+        status.style.color = "red";
       }
-      // deixe o envio seguir (usando FormSubmit) — se quiser testar sem enviar, use e.preventDefault()
     });
   }
 
-  /* ---------- Mensagens de debug/boas-vindas no console ---------- */
   console.log('✅ Projeto carregado. Tema:', temaSalvo || 'escuro');
 });
