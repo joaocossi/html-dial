@@ -1,46 +1,35 @@
-// script.js - versão final com todas as interações integradas
-
-document.addEventListener('DOMContentLoaded', () => {
-  /* ---------- Elementos principais ---------- */
+document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
-  const btnTheme = document.getElementById('toggle-theme');
-  const typeEl = document.querySelector('.typewriter-text');
+  const btnTheme = document.getElementById("toggle-theme");
 
-  /* ---------- TEMA: restaurar preferência ---------- */
-  const temaSalvo = localStorage.getItem('tema');
-  if (temaSalvo === 'claro') {
-    body.classList.add('modo-claro');
-    btnTheme.textContent = '☀️ Modo Claro';
-    btnTheme.setAttribute('aria-pressed', 'true');
+  /* ===============================
+        1. THEME SYSTEM
+  =============================== */
+
+  const temaSalvo = localStorage.getItem("tema");
+
+  if (temaSalvo === "claro") {
+    body.classList.add("modo-claro");
+    btnTheme.textContent = "☀️";
   } else {
-    btnTheme.textContent = '☾';
-    btnTheme.setAttribute('aria-pressed', 'false');
+    btnTheme.textContent = "☾";
   }
 
-  /* ---------- Alternância de tema com fade ---------- */
-  btnTheme.addEventListener('click', () => {
-    body.classList.add('fade');
-    setTimeout(() => {
-      const ativado = body.classList.toggle('modo-claro');
-      if (ativado) {
-        btnTheme.textContent = '☀️ Modo Claro';
-        btnTheme.setAttribute('aria-pressed', 'true');
-        localStorage.setItem('tema', 'claro');
-      } else {
-        btnTheme.textContent = '☾';
-        btnTheme.setAttribute('aria-pressed', 'false');
-        localStorage.setItem('tema', 'escuro');
-      }
-      setTimeout(() => body.classList.remove('fade'), 220);
-    }, 90);
+  btnTheme.addEventListener("click", () => {
+    const claro = body.classList.toggle("modo-claro");
+    btnTheme.textContent = claro ? "☀️" : "☾";
+    localStorage.setItem("tema", claro ? "claro" : "escuro");
   });
 
-  /* ---------- SCROLL REVEAL ---------- */
+  /* ===============================
+        2. REVEAL ON SCROLL
+  =============================== */
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          entry.target.classList.add("visible");
           observer.unobserve(entry.target);
         }
       });
@@ -48,66 +37,66 @@ document.addEventListener('DOMContentLoaded', () => {
     { threshold: 0.12 }
   );
 
-  // 🔥 A LINHA QUE FALTAVA AQUI:
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-  /* ---------- TYPEWRITER ---------- */
-  if (typeEl) {
-    const fullText = typeEl.textContent.trim();
-    typeEl.textContent = '';
-    let idx = 0;
+  /* ===============================
+        3. TOAST SYSTEM
+  =============================== */
+  function spawnToast(msg, type = "success") {
+    const toast = document.createElement("div");
 
-    function typeTick() {
-      if (idx <= fullText.length) {
-        typeEl.textContent = fullText.slice(0, idx);
-        idx++;
-        setTimeout(typeTick, 90);
-      }
+    toast.className = `toast ${type}`;
+    toast.textContent = msg;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add("show"), 50);
+
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+  /* ===============================
+        4. FORM + API INTEGRATION
+  =============================== */
+
+  const form = document.getElementById("feedback-form");
+  const nome = document.getElementById("nome");
+  const email = document.getElementById("email");
+  const mensagem = document.getElementById("mensagem");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const btn = form.querySelector("button");
+    const originalText = btn.textContent;
+
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+
+    try {
+      const resp = await fetch("http://localhost:5209/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: nome.value,
+          email: email.value,
+          mensagem: mensagem.value,
+        }),
+      });
+
+      if (!resp.ok) throw new Error("Erro ao enviar");
+
+      spawnToast("Feedback enviado com sucesso!", "success");
+
+      form.reset();
+    } catch (err) {
+      spawnToast("Erro ao enviar. Verifique a API.", "error");
     }
-    setTimeout(typeTick, 400);
-  }
 
-  /* ---------- FORM + BACKEND ---------- */
-  const form = document.getElementById("feedbackForm");
-  const status = document.getElementById("status");
-
-  if (form) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const nome = document.getElementById("nome").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const mensagem = document.getElementById("mensagem").value.trim();
-
-      if (!nome || !email || !mensagem) {
-        status.textContent = "Preencha todos os campos.";
-        status.style.color = "red";
-        return;
-      }
-
-      status.textContent = "Enviando...";
-      status.style.color = "white";
-
-      try {
-        const response = await fetch("http://localhost:5209/api/feedback", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nome, email, mensagem })
-        });
-
-        if (!response.ok) throw new Error("Erro no servidor");
-
-        status.textContent = "Mensagem enviada com sucesso!";
-        status.style.color = "lightgreen";
-        form.reset();
-
-      } catch (err) {
-        console.error(err);
-        status.textContent = "Erro ao enviar. Tente novamente.";
-        status.style.color = "red";
-      }
-    });
-  }
-
-  console.log('✅ Projeto carregado. Tema:', temaSalvo || 'escuro');
+    btn.disabled = false;
+    btn.textContent = originalText;
+  });
 });

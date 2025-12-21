@@ -1,115 +1,115 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Página pessoal de João Cossi — futuro desenvolvedor web, com exemplo de interações e componentes modernos." />
-  <link rel="stylesheet" href="style.css" />
-  <title>João Cossi — Desenvolvedor Web</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>João Vitor — Desenvolvedor Fullstack</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+  <!-- HEADER -->
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1 id="title-name"><span class="typewriter-text">João Cossi</span></h1>
-        <p class="subtitle">Futuro Desenvolvedor Web</p>
+        <h1>João Vitor Cossi</h1>
+        <p class="subtitle">Fullstack Developer</p>
       </div>
 
-      <nav class="nav" aria-label="Menu principal">
+      <nav class="nav">
         <a href="#sobre">Sobre</a>
         <a href="#projetos">Projetos</a>
         <a href="#contato">Contato</a>
       </nav>
 
-      <!-- Toggle switch (acessível) -->
       <div class="controls">
-        <button id="toggle-theme" aria-pressed="false" title="Alternar tema">
-          <span class="icon">☾</span>
-        </button>
+        <button id="toggle-theme">☾</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- SOBRE (card interativo) -->
+
+    <!-- SEÇÃO SOBRE -->
     <section id="sobre" class="reveal">
-      <div class="card about-card">
-        <div class="card-media">
-          <img src="https://picsum.photos/500/300?grayscale" alt="Imagem ilustrativa" />
-        </div>
+      <div class="card">
         <div class="card-body">
-          <h2>Sobre mim</h2>
-          <p>Olá! Eu sou <strong>João Cossi</strong>, aprendendo desenvolvimento web. Estou estudando HTML, CSS e JavaScript e construindo projetos para meu portfólio.</p>
+          <h2>Sobre Mim</h2>
+          <p>Sou um desenvolvedor fullstack focado em criar interfaces rápidas, APIs robustas e soluções completas que unem boas práticas, design e performance.</p>
           <ul class="skills">
-            <li>HTML &amp; Semântica</li>
-            <li>CSS moderno (Flexbox / Grid)</li>
-            <li>JavaScript (DOM, ES6+)</li>
+            <li>JavaScript</li>
+            <li>HTML & CSS</li>
+            <li>Node.js</li>
+            <li>.NET</li>
+            <li>SQL</li>
+            <li>Git & Github</li>
           </ul>
         </div>
+
+        <div class="card-media">
+          <img src="https://picsum.photos/480/340" alt="Foto de Perfil">
+        </div>
       </div>
     </section>
 
-    <!-- PROJETOS (cards em grid) -->
+    <!-- SEÇÃO PROJETOS -->
     <section id="projetos" class="reveal">
-      <h2>Projetos</h2>
+      <h2 style="color: var(--accent)">Projetos</h2>
+
       <div class="projects-grid">
-        <!-- Exemplo de cartão de projeto -->
-        <article class="project-card">
-          <img src="https://picsum.photos/seed/p1/600/360" alt="Projeto 1" />
+
+        <div class="project-card">
+          <img src="https://picsum.photos/600/300" alt="Projeto 1">
           <div class="project-body">
-            <h3>Landing Page</h3>
-            <p>Landing simples com responsive layout e animações CSS.</p>
+            <h3>API de Feedback</h3>
+            <p>API REST criada com .NET 8, EF Core e SQLite.</p>
             <div class="project-actions">
-              <a href="#" target="_blank" rel="noopener">Ver demo</a>
-              <a href="https://github.com/joaocossi" target="_blank" rel="noopener">Código</a>
+              <a href="#">Código</a>
             </div>
           </div>
-        </article>
+        </div>
 
-        <article class="project-card">
-          <img src="https://picsum.photos/seed/p2/600/360" alt="Projeto 2" />
+        <div class="project-card">
+          <img src="https://picsum.photos/600/301" alt="Projeto 2">
           <div class="project-body">
-            <h3>To-Do App</h3>
-            <p>Aplicativo de tarefas com localStorage e filtros.</p>
+            <h3>Portfólio Moderno</h3>
+            <p>Front-end completo com animações, tema e integração.</p>
             <div class="project-actions">
-              <a href="#" target="_blank" rel="noopener">Ver demo</a>
-              <a href="https://github.com/joaocossi" target="_blank" rel="noopener">Código</a>
+              <a href="#">Código</a>
             </div>
           </div>
-        </article>
+        </div>
 
-        <!-- você pode duplicar os artigos para adicionar mais -->
       </div>
     </section>
 
-    <!-- CONTATO (formulário) -->
+    <!-- SEÇÃO CONTATO -->
     <section id="contato" class="reveal">
-      <h2>Contato</h2>
-<form id="feedbackForm" class="contact-form">
-  <label>
-    Nome
-    <input type="text" id="nome" required placeholder="Seu nome" />
-  </label>
-  <label>
-    Email
-    <input type="email" id="email" required placeholder="seu@exemplo.com" />
-  </label>
-  <label>
-    Mensagem
-    <textarea id="mensagem" rows="5" required placeholder="Escreva sua mensagem..."></textarea>
-  </label>
+      <h2 style="color: var(--accent)">Contato</h2>
+      <form id="feedback-form" class="contact-form">
+        <label>
+          Nome:
+          <input type="text" id="nome" required>
+        </label>
 
-  <button type="submit" class="btn">Enviar mensagem</button>
-</form>
+        <label>
+          Email:
+          <input type="email" id="email" required>
+        </label>
 
-<p id="status" style="margin-top:10px; font-weight:bold;"></p>
+        <label>
+          Mensagem:
+          <textarea id="mensagem" rows="4" required></textarea>
+        </label>
 
+        <button type="submit" class="btn">Enviar</button>
+      </form>
     </section>
+
   </main>
 
   <footer>
-    <p>Feito com 💻 por <a href="https://github.com/joaocossi" target="_blank" rel="noopener">João Cossi</a></p>
-    <p class="small">Site demonstrativo • Aprendizado</p>
+    © 2025 — Desenvolvido por João Cossi
   </footer>
 
   <script src="script.js"></script>
